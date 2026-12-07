@@ -1,0 +1,56 @@
+<aside id="glace-assistant" class="ga-panel" aria-labelledby="ga-title" inert>
+    <div class="ga-frame">
+        <header class="ga-header">
+            <i class="fa-regular fa-comment-dots ga-heading-icon" aria-hidden="true"></i>
+            <h2 id="ga-title">Assistente Glace</h2>
+            <button type="button" id="ga-new" class="ga-icon-btn" title="Nova conversa" aria-label="Nova conversa">
+                <i class="fa-regular fa-pen-to-square" aria-hidden="true"></i>
+            </button>
+            <button type="button" id="ga-close" class="ga-icon-btn" title="Fechar assistente" aria-label="Fechar assistente">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+        </header>
+
+        <div id="ga-scroll" class="ga-scroll" tabindex="0" aria-label="Conversa">
+            <div id="ga-welcome" class="ga-welcome">
+                <p>Olá! Como posso ajudar você com o Glace?</p>
+                <div class="ga-suggestions" aria-label="Perguntas sugeridas">
+                    {% for suggestion in assistant.suggestions %}
+                    <button type="button" class="ga-suggestion" {% if assistant.unavailable %}disabled{% endif %}>
+                        <span>{{ suggestion }}</span>
+                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </button>
+                    {% endfor %}
+                </div>
+            </div>
+            <ol id="ga-log" class="ga-log" aria-label="Histórico de mensagens"></ol>
+            <div id="ga-pending" class="ga-pending" hidden></div>
+            <div id="ga-feedback" class="ga-feedback" hidden>
+                <p id="ga-error"></p>
+                <button type="button" id="ga-retry" hidden>Tentar novamente</button>
+            </div>
+        </div>
+
+        <form id="ga-form" class="ga-form">
+            {% if assistant.unavailable %}
+            <p id="ga-unavailable" class="ga-unavailable">{{ assistant.unavailable }}</p>
+            {% endif %}
+            <div class="ga-composer">
+                <label class="ga-sr-only" for="ga-message">Mensagem para o Assistente Glace</label>
+                <textarea id="ga-message" name="message" rows="1" maxlength="{{ assistant.messageChars }}"
+                          placeholder="Pergunte sobre o Glace..."
+                          aria-describedby="ga-note ga-count{% if assistant.unavailable %} ga-unavailable{% endif %}"
+                          {% if assistant.unavailable %}disabled{% endif %}></textarea>
+                <button type="submit" id="ga-send" class="ga-send" title="Enviar mensagem" aria-label="Enviar mensagem" disabled>
+                    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="ga-meta">
+                <span id="ga-note">Especializado no Glace. Pode cometer erros. Evite dados pessoais ou confidenciais.</span>
+                <span id="ga-count">0/{{ assistant.messageChars }}</span>
+            </div>
+        </form>
+        <div id="ga-announcement" class="ga-sr-only" role="status" aria-atomic="true"></div>
+    </div>
+</aside>
+<script id="glace-assistant-config" type="application/json">{{ assistant | tojson }}</script>

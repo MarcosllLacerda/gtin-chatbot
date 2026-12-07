@@ -1,0 +1,122 @@
+{
+  "geral": {
+    "title": "Visão geral",
+    "articles": [
+      {
+        "title": "Visão geral e navegação",
+        "terms": "glace sistema ajuda menu navegacao inicio onde comecar modulos guia",
+        "text": "O Glace é um sistema de gestão para confeitarias. O menu do cabeçalho leva a Dashboard, Pedidos, Ingredientes e Receitas. Em telas menores ele abre pelo botão de menu. Ingredientes é a página inicial e dá acesso a Escanear GTIN. O Assistente Glace é aberto no cabeçalho, orienta sobre a interface e não executa operações."
+      },
+      {
+        "title": "Limitações gerais",
+        "terms": "nota fiscal nfe nfce emitir boleto pagamento cadastro cliente exportar pdf importar planilha relatorio fornecedor integracao login sair baixar estoque automaticamente",
+        "text": "Esta versão não emite nota fiscal ou boleto, não processa pagamentos, não tem cadastro de clientes ou fornecedores, não oferece importação ou exportação, e não possui baixa automática de estoque a partir de receitas ou pedidos. O controle disponível é de ingredientes e suas compras, categorias e receitas. Pedidos é demonstrativo. O botão Sair das páginas principais não tem fluxo de autenticação implementado."
+      }
+    ]
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "endpoint": "dashboard.dashboard",
+    "suggestions": [
+      "Quais indicadores do Dashboard usam dados reais?",
+      "Como leio o gráfico de margem por item?",
+      "Onde vejo os alertas reais de estoque?"
+    ],
+    "articles": [
+      {
+        "title": "Indicadores, alertas e gráficos demonstrativos",
+        "terms": "dashboard painel indicador alerta tarefa pendente financeiro grafico desempenho receita prevista lucro categoria pedidos hoje periodo filtro dias media",
+        "text": "Abra Dashboard no menu. Alertas & Tarefas Pendentes, Margem de Lucro Média, Receita Prevista, Pedidos Hoje e Itens em Alerta usam exemplos fixos. Ver todos é um link sem destino funcional. Os botões Hoje, 7 dias, 30 dias, 3 meses e Ano não alteram os gráficos. Desempenho Financeiro mostra séries estáticas de Receita Total, Custos Fixos e Custo Ingredientes. Lucro por Categoria usa percentuais e total demonstrativos. Para alertas reais de estoque, use Ingredientes."
+      },
+      {
+        "title": "Margem de Lucro por Item do Cardápio",
+        "terms": "dashboard grafico barras margem cmv cardapio custo insumo percentual preco venda preco zero menor maior legenda",
+        "text": "Margem de Lucro por Item do Cardápio usa receitas cadastradas e custo atual dos ingredientes. Cada barra divide o preço entre Custo dos Insumos (CMV) em vermelho e Margem de Lucro Bruta em verde. Para preço positivo, o gráfico limita o percentual do custo entre 0 e 100 e exibe a margem complementar. Sem preço positivo, ambos os percentuais são zero. A anotação à direita mostra o preço de venda. A consulta ordena as receitas por nome. O rodapé rotulado Menor margem e Maior margem usa primeira e última receitas dessa ordem, portanto não é um ranking confiável. Na página Receitas, a margem pode aparecer negativa."
+      }
+    ]
+  },
+  "ingredientes": {
+    "title": "Ingredientes",
+    "endpoint": "ingredientes.index",
+    "suggestions": [
+      "Como cadastro um ingrediente e registro uma compra?",
+      "Como funciona o Custo Médio (CMPM)?",
+      "Como configuro o aviso de estoque baixo?"
+    ],
+    "articles": [
+      {
+        "title": "Cadastro de ingrediente e entrada manual",
+        "terms": "ingrediente cadastrar novo registrar manual manualmente compra entrada embalagem nome unidade grama mililitro produto incluir adicionar",
+        "text": "Em Ingredientes, clique em Registrar manualmente para abrir Registrar Entrada. O cadastro de um novo ingrediente acontece na primeira compra. Preencha Ingrediente Base, Unidade Base (Gramas (g), Mililitros (ml) ou Unidade (un)), Conteúdo por Embalagem, Qtd. Embalagens Compradas e Preço Pago (por Embalagem). Conteúdo, quantidade de embalagens e preço devem ser positivos. Use a unidade base, como 1000 g para 1 kg, e informe o preço por embalagem. Selecione uma sugestão para um ingrediente existente. Digitar código GTIN (Opcional) permite procurar um código conhecido e preencher ingrediente, unidade e conteúdo associados. Salve em Processar Entrada (CMPM). A quantidade adicionada é o conteúdo por embalagem vezes o número de embalagens."
+      },
+      {
+        "title": "Visualização, estoque mínimo e ajuste manual",
+        "terms": "estoque estoke estoque minimo baixo alerta reposicao repor quantidade zerado editar excluir buscar saldo aviso",
+        "text": "Em Ingredientes, a tabela Controle de Ingredientes mostra Nome Base, Qtd Estoque, Custo Médio (CMPM) e Ações. Use Buscar ingrediente... para filtrar pelo nome. O aviso conta ingredientes com saldo zero ou abaixo do mínimo (estritamente menor). Um ingrediente novo começa com mínimo 5 na unidade base. Clique em Editar na linha para ajustar o saldo com os controles de quantidade ou informar AVISO DE ESTOQUE BAIXO (MÍNIMO). Use Salvar Alterações para gravar. O ajuste direto muda saldo e mínimo sem registrar compra ou alterar o custo médio. A ação Excluir pede confirmação e remove o ingrediente e seus vínculos GTIN. Use as entradas de compras para adicionar saldo com custo."
+      },
+      {
+        "title": "Custo médio ponderado e histórico de preços",
+        "terms": "cmpm custo medio ponderado preco historico acompanhar consultar antigas compras preco unitario valor mudanca",
+        "text": "Custo Médio (CMPM), na tabela Ingredientes, é por grama, mililitro ou unidade base. O custo unitário de uma compra é o preço pago por embalagem dividido pelo conteúdo da embalagem. O novo custo médio ponderado é (saldo anterior × custo médio anterior + quantidade adicionada × custo unitário da compra) ÷ novo saldo. Na primeira entrada, o custo médio é o custo unitário da compra. Cada entrada salva o preço unitário e horário no histórico interno. O histórico é registrado, mas esta versão não oferece uma tela ou relatório de consulta. A tabela mostra o custo médio atual."
+      }
+    ]
+  },
+  "scanner": {
+    "title": "Scanner GTIN",
+    "endpoint": "ingredientes.scanner",
+    "suggestions": [
+      "O que é GTIN e como uso o scanner?",
+      "Posso associar marcas diferentes ao mesmo ingrediente?",
+      "Como registro uma compra se a câmera não funcionar?"
+    ],
+    "articles": [
+      {
+        "title": "Leitura de GTIN pela câmera ou por digitação",
+        "terms": "scanner scan escanear gtin codigo barra barras camera permissao leitura manual digitar ok reconhecer ean produto",
+        "text": "Em Ingredientes, clique em Escanear GTIN. GTIN é o identificador comercial normalmente impresso como código de barras na embalagem. Na tela Escaneie o GTIN, autorize o uso da câmera e enquadre o código. Se a câmera estiver indisponível ou não ler, use Digite o GTIN... e clique em Ok. O scanner tenta usar a câmera traseira quando disponível. A busca consulta apenas vínculos cadastrados no Glace, sem catálogo externo. Voltar retorna à página Ingredientes."
+      },
+      {
+        "title": "Cadastro de GTIN, marcas e compra pelo scanner",
+        "terms": "scanner gtin vincular associar marcas diferentes embalagem produto novo detectado reconhecido compra caixa cadastrar codigo",
+        "text": "Produto Reconhecido já traz ingrediente, unidade e conteúdo por embalagem. Preencha CAIXAS/EMBALAGENS COMPRADAS e PREÇO PAGO POR EMBALAGEM (R$). Em Novo Produto Detectado, também preencha NOME DO INGREDIENTE, CONTEÚDO (PESO/VOL) e UN. MEDIDA, depois QTD. CAIXAS e PREÇO CAIXA (R$). Para vincular a um ingrediente existente pelo scanner, use exatamente o mesmo nome e mantenha a unidade base já cadastrada. Um ingrediente pode ter vários GTINs, por exemplo de marcas ou embalagens diferentes, e cada código tem seu conteúdo. Um mesmo GTIN pertence a apenas um ingrediente. Salvar Compra registra a entrada e volta a Ingredientes. Escanear Outro cancela o formulário e permite nova leitura. Não há tela separada de cadastro de produtos nem de edição de vínculos."
+      }
+    ]
+  },
+  "receitas": {
+    "title": "Receitas",
+    "endpoint": "receitas.receitas",
+    "suggestions": [
+      "Como crio uma receita ou ficha técnica?",
+      "Como altero o preço de venda de uma receita?",
+      "Por que o custo de uma receita mudou?"
+    ],
+    "articles": [
+      {
+        "title": "Cadastro de receita, ficha técnica e categorias",
+        "terms": "receita recieta ficha tecnica criar cadastrar preparo categoria ingredientes adicionar tempo rendimento",
+        "text": "Abra Receitas no menu. A ficha técnica é o formulário Nova Receita. Informe Nome da Receita, Categoria, Tempo de Preparo (min), Preço de Venda (R$) e Modo de Preparo. O formulário exige selecionar uma categoria disponível, então, se a lista estiver vazia, comece por Nova Categoria, informe o nome e clique em Criar. Em Ingredientes do Estoque, use Adicionar Ingrediente, selecione um ingrediente cadastrado e informe Qtd na unidade indicada. Use Salvar Receita para gravar. Receitas sem categoria aparecem em Sem Categoria. A exclusão de uma categoria mantém suas receitas sem categoria. Não há campo separado para rendimento ou exportação da ficha. Salvar uma receita não dá baixa no estoque."
+      },
+      {
+        "title": "Custo de produção, preço de venda e margem",
+        "terms": "receita ficha preco venda alterar editar precificacao custo producao mudou custo médio margem lucro cmv negativa porcentagem",
+        "text": "Em Receitas, abra a categoria e veja os indicadores Preço, Custo e Margem na linha da receita. O custo é a soma da quantidade de cada ingrediente na ficha multiplicada pelo seu custo médio atual. Uma compra pode mudar o custo médio e, com ele, o custo da receita ao recarregar a página. A margem percentual é (Preço de Venda − Custo) ÷ Preço de Venda × 100 para preço positivo, podendo ser negativa. Para preço zero, a interface mostra margem zero. O custo não inclui automaticamente mão de obra, despesas fixas ou embalagens. Use Editar, altere Preço de Venda (R$) e selecione Salvar Receita. Não há cálculo automático de preço de venda."
+      }
+    ]
+  },
+  "pedidos": {
+    "title": "Pedidos",
+    "endpoint": "pedidos.pedidos",
+    "suggestions": [
+      "Onde vejo a data de entrega e o status de um pedido?",
+      "Alterar o status do pedido salva a mudança?",
+      "Já posso registrar um novo pedido pelo Glace?"
+    ],
+    "articles": [
+      {
+        "title": "Pedidos, datas e status demonstrativos",
+        "terms": "pedido encomenda acompanhar cliente entrega registrar novo status pendente pronto entregue atrasado cancelado recusado filtro data periodo",
+        "text": "Abra Pedidos para ver Gestão de pedidos. A tabela demonstrativa tem Data Entrega Estimada, Nome Cliente, Detalhes Pedido, Valor Pedido e Status. É possível selecionar Pendente, Pronto, Entregue, Atrasado, Cancelado ou Recusado. O endpoint confirma a ação, mas a mudança é temporária e se perde ao recarregar. Registrar novo pedido e Filtrar por Período aparecem na interface sem fluxo funcional. O módulo não cadastra pedidos reais, não persiste alterações e não atualiza estoque ou indicadores financeiros."
+      }
+    ]
+  }
+}
